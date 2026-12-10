@@ -1,143 +1,487 @@
-# Leadwise – AI CRM Dashboard (MERN)
+# 🚀 LeadWise – AI-Powered CRM Dashboard
 
-A full-stack Customer Relationship Management dashboard built with **MongoDB, Express, React and Node.js**, with AI features for lead scoring, note sentiment, email writing and a chat assistant that answers questions about your sales data.
+\<p align="center">
+&#x20; \<strong>Manage Leads. Understand Customers. Make Smarter Sales Decisions.\</strong>
+\</p>
 
-The AI works **with or without an API key**. With no key, a built-in rule-based engine runs everything offline. Add a free Google Gemini key (or an OpenAI key) and the same features switch to a real LLM, falling back to the offline engine if the call fails.
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge\&logo=react\&logoColor=black)" />
+&#x20; \<img src="[https://img.shields.io/badge/Node.js-18+-339933?style=for-the-badge&logo=nodedotjs&logoColor=white](https://img.shields.io/badge/Node.js-18+-339933?style=for-the-badge\&logo=nodedotjs\&logoColor=white)" />
+&#x20; \<img src="[https://img.shields.io/badge/Express.js-Backend-000000?style=for-the-badge&logo=express&logoColor=white](https://img.shields.io/badge/Express.js-Backend-000000?style=for-the-badge\&logo=express\&logoColor=white)" />
+&#x20; \<img src="[https://img.shields.io/badge/MongoDB-Database-47A248?style=for-the-badge&logo=mongodb&logoColor=white](https://img.shields.io/badge/MongoDB-Database-47A248?style=for-the-badge\&logo=mongodb\&logoColor=white)" />
+&#x20; \<img src="[https://img.shields.io/badge/AI-Gemini%20%7C%20OpenAI-8E75B2?style=for-the-badge](https://img.shields.io/badge/AI-Gemini%20%7C%20OpenAI-8E75B2?style=for-the-badge)" />
+\</p>
 
-## Features
+## 📌 Introduction
 
-| Module | What it does |
-|---|---|
-| Authentication | Register and sign in with JWT tokens and bcrypt-hashed passwords |
-| Dashboard | AI revenue forecast, open leads, won value, win rate, 6-month trend chart, pipeline by stage, AI insights, top leads, upcoming tasks, recent activity |
-| Leads | Add, edit, delete, search, filter by stage/source/temperature, sort by AI score or value, export to CSV |
-| AI lead scoring | Scores each lead 0–100 and labels it Hot, Warm or Cold, with reasons and a recommended next step |
-| Notes + sentiment | Every note is tagged positive, neutral or negative automatically, and the score updates |
-| AI email writer | Drafts follow-up, introduction, meeting, proposal and thank-you emails in a chosen tone |
-| Pipeline | Kanban board with drag and drop between stages (dropdown on mobile) |
-| Tasks | Calls, emails and meetings linked to leads, grouped into overdue, today and later |
-| AI assistant | Chat that answers "Who should I call today?", "What is my forecast?", "Which leads are going cold?" and more from live CRM data |
+LeadWise is an AI-powered Customer Relationship Management (CRM) platform developed using the MERN stack (MongoDB, Express.js, React.js, and Node.js). It is designed to help businesses manage customer information, track sales opportunities, organize follow-up activities, and make data-driven sales decisions.
 
-## Tech stack
+The platform integrates AI-powered lead scoring, customer note sentiment analysis, email generation, sales forecasting, and an intelligent chat assistant. It helps sales teams understand customer engagement, prioritize important leads, and manage their sales pipeline more effectively.
 
-- **Frontend:** React 18, Vite, React Router, Recharts, Axios, plain CSS (responsive)
-- **Backend:** Node.js, Express, Mongoose, JWT, bcryptjs
-- **Database:** MongoDB (local or MongoDB Atlas)
-- **AI:** Google Gemini or OpenAI (optional), plus a built-in offline engine
+LeadWise supports Google Gemini and OpenAI integrations, along with a built-in rule-based engine that allows its AI-related features to operate without an external API key.
 
-## Folder structure
+## 🔍 Research Gap
 
-```
+Traditional CRM platforms primarily focus on storing customer information, managing contacts, and tracking sales activities. However, identifying high-potential leads, understanding customer sentiment, predicting sales opportunities, and deciding the next follow-up action can still require considerable manual effort.
+
+Many CRM workflows also lack accessible AI-assisted recommendations and integrated communication tools. LeadWise addresses these limitations by combining lead scoring, sentiment analysis, sales forecasting, email generation, and conversational sales assistance in a single platform.
+
+## 🎯 Problem Statement
+
+To develop an intelligent CRM dashboard that centralizes customer relationship management, automates lead prioritization, analyzes customer sentiment, assists with sales communication, and provides sales insights through AI-assisted analytics and forecasting.
+
+## 🎯 Project Objectives
+
+- Manage customer leads through a centralized dashboard.
+- Automatically calculate lead scores and classify lead priorities.
+- Analyze customer notes to identify sentiment.
+- Generate professional sales emails using AI.
+- Track sales opportunities through a visual pipeline.
+- Organize calls, meetings, and follow-up tasks.
+- Estimate potential revenue using weighted lead values.
+- Provide an AI assistant for sales-related questions.
+- Improve sales productivity through actionable insights.
+
+## ✨ Key Features
+
+| Module                 | Description                                                                 |
+| ---------------------- | --------------------------------------------------------------------------- |
+| 🔐 Authentication      | Secure registration and login using JWT and bcrypt.                         |
+| 📊 Dashboard           | Displays revenue forecasts, sales statistics, and AI insights.              |
+| 👥 Lead Management     | Create, update, delete, search, filter, and export leads.                   |
+| 🤖 AI Lead Scoring     | Scores leads from 0–100 and classifies them as Hot, Warm, or Cold.          |
+| 💬 Sentiment Analysis  | Classifies customer notes as positive, neutral, or negative.                |
+| ✉️ AI Email Writer     | Generates follow-up, introduction, meeting, proposal, and thank-you emails. |
+| 📈 Sales Pipeline      | Visual Kanban board with drag-and-drop stage management.                    |
+| 📅 Task Management     | Organizes calls, emails, and meetings by due date.                          |
+| 🧠 AI Assistant        | Answers questions using the user's CRM data.                                |
+| 🔮 Revenue Forecasting | Estimates potential revenue using weighted lead scores.                     |
+| 📁 CSV Export          | Exports lead information for reporting and analysis.                        |
+
+## 🏗️ Implementation Steps
+
+### 1. Requirement Analysis
+
+Identified common CRM challenges, including manual lead prioritization, inefficient follow-ups, limited sales insights, and difficulties managing customer relationships.
+
+### 2. Frontend Development
+
+Developed an interactive React.js dashboard with dedicated pages for authentication, lead management, pipeline tracking, tasks, analytics, and the AI assistant.
+
+### 3. Backend Development
+
+Created REST APIs using Node.js and Express.js to manage users, leads, tasks, dashboard statistics, and AI-related operations.
+
+### 4. Database Integration
+
+Integrated MongoDB with Mongoose to store user accounts, customer leads, tasks, and activity information.
+
+### 5. Authentication and Security
+
+Implemented JWT-based authentication and bcrypt password hashing to protect user accounts and secure CRM operations.
+
+### 6. AI Lead Scoring
+
+Developed a scoring engine that evaluates lead characteristics, including deal value, budget, lead source, pipeline stage, contact details, decision-maker status, and customer notes.
+
+### 7. Sentiment Analysis
+
+Implemented sentiment classification to identify positive, neutral, and negative customer feedback from lead notes.
+
+### 8. AI Email Generation
+
+Integrated AI-assisted email generation to help users prepare professional sales communications based on the selected purpose and tone.
+
+### 9. Sales Pipeline and Task Management
+
+Built a Kanban-style sales pipeline and task management functionality to organize customer interactions and follow-up activities.
+
+### 10. AI Assistant and Forecasting
+
+Developed an intelligent assistant that answers sales-related questions using CRM information and implemented weighted pipeline forecasting to estimate potential revenue.
+
+### 11. Testing and Evaluation
+
+Tested authentication, lead management, scoring, sentiment analysis, email generation, task operations, dashboard statistics, and AI fallback functionality.
+
+## 💡 What We Have Built
+
+We have developed LeadWise, a full-stack AI-powered CRM dashboard that simplifies customer relationship management and sales operations. The application allows users to manage leads, track sales opportunities, organize follow-up activities, and monitor business performance through an interactive dashboard.
+
+We implemented an AI-assisted lead scoring system that prioritizes potential customers, sentiment analysis that evaluates customer notes, and an email writer that generates professional sales communications. The platform also includes a visual sales pipeline, revenue forecasting, and an AI chat assistant that answers questions using CRM data.
+
+A key feature of LeadWise is its flexible AI architecture, which supports Google Gemini and OpenAI while providing an offline rule-based engine when external AI services are unavailable.
+
+## 🔄 Application Workflow
+
+1. 🔐 User registers or logs into the CRM dashboard.
+2. 👥 Customer leads are created and managed.
+3. 🤖 The system evaluates lead information and generates scores.
+4. 🌡️ Leads are classified as Hot, Warm, or Cold.
+5. 💬 Customer notes are analyzed for sentiment.
+6. 📅 Follow-up calls, emails, and meetings are organized.
+7. 📈 Sales opportunities are tracked through the pipeline.
+8. ✉️ AI generates emails based on the selected purpose and tone.
+9. 🧠 The assistant answers questions using CRM information.
+10. 🔮 Dashboard analytics display sales performance and revenue forecasts.
+
+## 🛠️ Technology Stack
+
+| Technology    | Purpose                                              |
+| ------------- | ---------------------------------------------------- |
+| React.js 18   | Builds the interactive CRM frontend.                 |
+| Vite          | Provides frontend development and build tools.       |
+| React Router  | Handles application navigation.                      |
+| Node.js       | Runs the backend application.                        |
+| Express.js    | Develops REST APIs and server-side functionality.    |
+| MongoDB       | Stores customer and CRM information.                 |
+| Mongoose      | Manages MongoDB data models.                         |
+| JWT           | Provides authentication and protected access.        |
+| bcryptjs      | Hashes user passwords.                               |
+| Recharts      | Visualizes sales analytics and dashboard statistics. |
+| Axios         | Handles frontend API communication.                  |
+| Google Gemini | Provides optional LLM-powered CRM features.          |
+| OpenAI        | Provides an alternative optional LLM integration.    |
+| JavaScript    | Implements frontend and backend logic.               |
+| CSS3          | Provides responsive dashboard styling.               |
+
+## 🧠 How the AI Works
+
+### 1. AI Lead Scoring
+
+The offline scoring engine evaluates lead information using factors such as pipeline stage, budget, deal value, lead source, decision-maker status, contact completeness, and customer notes.
+
+It generates a score between 0 and 100:
+
+| Score    | Classification |
+| -------- | -------------- |
+| 65–100   | 🔥 Hot         |
+| 40–64    | 🌡️ Warm       |
+| Below 40 | ❄️ Cold        |
+
+The system also provides reasons behind the score and recommends a suitable next action.
+
+When an LLM API key is configured, Gemini or OpenAI can generate the lead score, classification, explanations, and recommended action.
+
+### 2. Customer Sentiment Analysis
+
+The system analyzes customer notes and classifies them as positive, neutral, or negative. The offline engine uses keyword-based analysis with negation handling, while the LLM integration provides an alternative classification method.
+
+### 3. AI Email Writer
+
+The email generator prepares sales-related emails based on the selected lead, communication purpose, and preferred tone.
+
+### 4. AI Sales Assistant
+
+The assistant uses CRM information, including leads, tasks, and dashboard statistics, to answer questions such as:
+
+- Who should I call today?
+- What is my current revenue forecast?
+- Which leads are becoming inactive?
+- Which customers should receive follow-ups?
+
+### 5. Revenue Forecasting
+
+The system calculates a weighted pipeline forecast by multiplying each open lead's deal value by its AI score as a probability and summing the results.
+
+### 6. Flexible AI Integration
+
+LeadWise supports two operating modes:
+
+- **Offline Mode:** Uses the built-in rule-based engine without requiring an external API key.
+- **LLM Mode:** Uses Google Gemini or OpenAI for AI-assisted operations when a valid API key is configured.
+
+If an external AI request fails, the application can fall back to the offline engine.
+
+## 📂 Project Structure
+
+```text
 ai-crm-mern/
+│
 ├── backend/
-│   ├── config/db.js            MongoDB connection
-│   ├── middleware/auth.js      JWT protection
-│   ├── models/                 User, Lead, Task, Activity
-│   ├── routes/                 auth, leads, tasks, dashboard, ai
-│   ├── services/aiService.js   AI scoring, sentiment, email, assistant, insights
-│   ├── services/stats.js       Dashboard metrics and forecast
-│   ├── seed.js                 Demo data
-│   └── server.js
-└── frontend/
-    └── src/
-        ├── components/         Layout, ScoreBar, StatusPill, Modal, LeadForm
-        ├── context/            AuthContext
-        ├── pages/              AuthPage, Dashboard, Leads, LeadDetail, Pipeline, Tasks, Assistant
-        ├── api.js
-        └── index.css
+│   ├── config/
+│   │   └── db.js
+│   ├── middleware/
+│   │   └── auth.js
+│   ├── models/
+│   │   ├── User.js
+│   │   ├── Lead.js
+│   │   ├── Task.js
+│   │   └── Activity.js
+│   ├── routes/
+│   │   ├── auth.js
+│   │   ├── leads.js
+│   │   ├── tasks.js
+│   │   ├── dashboard.js
+│   │   └── ai.js
+│   ├── services/
+│   │   ├── aiService.js
+│   │   └── stats.js
+│   ├── seed.js
+│   ├── server.js
+│   └── package.json
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── pages/
+│   │   ├── api.js
+│   │   └── index.css
+│   └── package.json
+│
+└── README.md
 ```
 
-## Setup
+## ⚙️ Getting Started
 
-**Requirements:** Node.js 18 or newer, and MongoDB (install MongoDB Community Server locally, or create a free cluster on MongoDB Atlas).
+Follow these steps to install and run LeadWise on your local machine.
 
-### 1. Backend
+### 📋 What You Need
+
+Before starting, ensure you have:
+
+- Node.js 18 or newer.
+- npm package manager.
+- MongoDB Community Server or MongoDB Atlas.
+- Visual Studio Code or another code editor.
+- Git installed.
+- A modern web browser.
+- Optional Google Gemini or OpenAI API key.
+
+### 💻 Installation and Setup
+
+**Step 1: Clone the repository**
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+**Step 2: Navigate to the project**
+
+```bash
+cd ai-crm-mern
+```
+
+**Step 3: Install backend dependencies**
 
 ```bash
 cd backend
 npm install
-cp .env.example .env        # on Windows: copy .env.example .env
 ```
 
-Edit `.env`:
-- `MONGO_URI` – keep the local default, or paste your Atlas connection string
-- `JWT_SECRET` – any long random text
-- `GEMINI_API_KEY` – optional, free from https://aistudio.google.com/app/apikey
+**Step 4: Configure environment variables**
 
-Load demo data and start the API:
+Create the environment file:
 
 ```bash
-npm run seed     # creates demo@crm.com / demo123 with 24 leads and tasks
-npm run dev      # API on http://localhost:5000
+cp .env.example .env
 ```
 
-### 2. Frontend
+On Windows PowerShell:
 
-In a second terminal:
+```powershell
+Copy-Item .env.example .env
+```
+
+Configure your `.env` file with your MongoDB connection string, JWT secret, and optional AI API key.
+
+Example:
+
+```env
+PORT=5000
+MONGO_URI=mongodb://127.0.0.1:27017/leadwise
+JWT_SECRET=your_long_random_secret
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+Keep API keys and secrets private. Never upload your actual `.env` file to GitHub.
+
+**Step 5: Load demo data**
+
+```bash
+npm run seed
+```
+
+This creates a demonstration account:
+
+```text
+Email: demo@crm.com
+Password: demo123
+```
+
+The seed process also creates sample leads and tasks.
+
+**Step 6: Start the backend**
+
+```bash
+npm run dev
+```
+
+The backend API runs at:
+
+```text
+http://localhost:5000
+```
+
+**Step 7: Open another terminal and install frontend dependencies**
+
+```bash
+cd ai-crm-mern/frontend
+npm install
+```
+
+**Step 8: Start the frontend**
+
+```bash
+npm run dev
+```
+
+**Step 9: Open the application**
+
+```text
+http://localhost:5173
+```
+
+Sign in using the demonstration account created by the seed script.
+
+## 🏭 Production Build
+
+To build the frontend and serve it through the backend:
 
 ```bash
 cd frontend
-npm install
-npm run dev      # app on http://localhost:5173
+npm run build
 ```
 
-Open http://localhost:5173 and sign in with **demo@crm.com / demo123**.
-
-### Production build (single server)
+Then start the backend:
 
 ```bash
-cd frontend && npm run build
-cd ../backend && npm start     # serves the React build and API on port 5000
+cd ../backend
+npm start
 ```
 
-## How the AI works
+The application and API are served through port 5000.
 
-**Lead scoring (offline engine).** Points are added for pipeline stage, budget, lead source quality, deal value, whether the contact is a decision maker, complete contact details and positive notes. Points are removed for negative notes and for no contact in over 14 days. The total is clamped to 0–100: 65+ is Hot, 40–64 is Warm, below 40 is Cold. Every score shows its reasons, so the result is explainable.
+## 🔌 API Reference
 
-**Lead scoring (LLM mode).** The lead's details and last five notes are sent to Gemini/OpenAI with the offline score as a reference. The model returns JSON with score, label, reasons and next action.
+All routes except authentication require the following authorization header:
 
-**Forecast.** Each open lead's value is multiplied by its AI score as a probability (score 80 means 80%), and the results are summed. This is a weighted pipeline forecast.
+```http
+Authorization: Bearer <token>
+```
 
-**Sentiment.** Offline mode uses a keyword lexicon with negation handling ("not interested" is negative). LLM mode classifies the note directly.
+| Method              | Endpoint                | Purpose                                      |
+| ------------------- | ----------------------- | -------------------------------------------- |
+| POST                | `/api/auth/register`    | Creates a user account.                      |
+| POST                | `/api/auth/login`       | Authenticates a user.                        |
+| GET                 | `/api/auth/me`          | Retrieves the current user.                  |
+| GET                 | `/api/leads`            | Retrieves leads with search and filtering.   |
+| POST                | `/api/leads`            | Creates a new lead.                          |
+| GET                 | `/api/leads/:id`        | Retrieves lead details and history.          |
+| PUT                 | `/api/leads/:id`        | Updates lead information.                    |
+| PATCH               | `/api/leads/:id/status` | Updates the pipeline stage.                  |
+| DELETE              | `/api/leads/:id`        | Deletes a lead and its tasks.                |
+| POST                | `/api/leads/:id/notes`  | Adds a customer note.                        |
+| GET/POST/PUT/DELETE | `/api/tasks`            | Manages follow-up tasks.                     |
+| GET                 | `/api/dashboard`        | Retrieves dashboard statistics and insights. |
+| GET                 | `/api/ai/status`        | Checks the active AI provider.               |
+| POST                | `/api/ai/score/:id`     | Recalculates an individual lead score.       |
+| POST                | `/api/ai/score-all`     | Recalculates all lead scores.                |
+| POST                | `/api/ai/email`         | Generates a sales email.                     |
+| POST                | `/api/ai/chat`          | Sends a question to the AI assistant.        |
+| POST                | `/api/ai/sentiment`     | Analyzes customer note sentiment.            |
 
-**Assistant.** The backend builds a compact snapshot of the user's leads, tasks and stats and either matches the question to a known intent (offline) or sends the snapshot and question to the LLM.
+## 🧪 Testing and Validation
 
-## API reference
+Test the following application functionalities:
 
-All routes except auth need the header `Authorization: Bearer <token>`.
+- User registration and login.
+- JWT authentication and protected routes.
+- Creating, updating, and deleting leads.
+- Searching, filtering, sorting, and CSV export.
+- AI lead scoring and classification.
+- Customer note sentiment analysis.
+- AI-generated sales emails.
+- Pipeline stage updates.
+- Task creation and management.
+- Revenue forecasting and dashboard statistics.
+- AI assistant responses in offline and LLM modes.
 
-| Method | Route | Purpose |
-|---|---|---|
-| POST | /api/auth/register | Create account |
-| POST | /api/auth/login | Sign in |
-| GET | /api/auth/me | Current user |
-| GET | /api/leads | List leads (`search`, `status`, `source`, `label`, `sort`) |
-| POST | /api/leads | Create lead (auto-scored) |
-| GET | /api/leads/:id | Lead with tasks and history |
-| PUT | /api/leads/:id | Update lead |
-| PATCH | /api/leads/:id/status | Move stage (pipeline) |
-| DELETE | /api/leads/:id | Delete lead and its tasks |
-| POST | /api/leads/:id/notes | Add note (auto sentiment) |
-| GET/POST/PUT/DELETE | /api/tasks | Task CRUD |
-| GET | /api/dashboard | Stats, insights, top leads, activity |
-| GET | /api/ai/status | Which AI provider is active |
-| POST | /api/ai/score/:id | Re-score one lead |
-| POST | /api/ai/score-all | Re-score all leads |
-| POST | /api/ai/email | Draft an email `{ leadId, purpose, tone }` |
-| POST | /api/ai/chat | Ask the assistant `{ question }` |
-| POST | /api/ai/sentiment | Classify text `{ text }` |
+## 📚 Each Learning Module Includes
 
-## Troubleshooting
+This project provides practical experience in:
 
-- **"Could not connect to MongoDB"** – start MongoDB (`mongod`) or check the Atlas connection string and that your IP is allowed in Atlas Network Access.
-- **Login fails with the demo account** – run `npm run seed` in the backend.
-- **"Could not reach the server"** in the app – the backend is not running on port 5000.
-- **AI answers look rule-based** – no API key is set, or the key is invalid. The dashboard chip shows which engine is active.
+- MERN stack application development.
+- Authentication and authorization.
+- REST API development.
+- MongoDB database management.
+- AI integration with Gemini and OpenAI.
+- Rule-based scoring and sentiment analysis.
+- Sales forecasting and data visualization.
+- Customer relationship management.
+- Full-stack application architecture.
+- Responsive user interface development.
 
-## Ideas for extension
+## 🎓 Lessons and Other Courses
 
-- Role-based access (admin sees all users' leads)
-- Email sending with Nodemailer and open tracking
-- WhatsApp follow-ups via the WhatsApp Business API
-- Import leads from CSV or Google Sheets
-- Train a logistic regression model on won/lost history to replace the rule-based scorer
+Explore additional learning resources and projects related to:
+
+- Full-stack web development.
+- Artificial intelligence and large language models.
+- Database design and management.
+- Business intelligence and analytics.
+- Software engineering.
+- Customer relationship management.
+- API development and application security.
+
+## 🤝 Want to Help?
+
+Contributions, suggestions, and improvements are welcome. You can help enhance LeadWise by improving lead scoring, introducing new AI capabilities, expanding dashboard analytics, optimizing the user experience, and adding integrations with external business tools.
+
+## 🧑‍💻 Contributing
+
+1. Fork the repository.
+2. Create a new branch for your feature or improvement.
+3. Implement your changes.
+4. Test the updated functionality.
+5. Commit your changes with a meaningful message.
+6. Push the branch to your GitHub repository.
+7. Submit a pull request.
+
+## ™️ Trademarks
+
+All product names, company names, logos, and trademarks mentioned in this repository belong to their respective owners. Their use is for identification and educational purposes only.
+
+## 🆘 Getting Help
+
+If you encounter problems while installing, configuring, or using LeadWise, open an issue in the GitHub repository.
+
+When submitting an issue, include:
+
+- A clear description of the problem.
+- Steps to reproduce the issue.
+- Relevant error messages.
+- Screenshots, if applicable.
+
+Never share passwords, JWT tokens, API keys, or other confidential information in an issue.
+
+## 🔮 Future Enhancements
+
+- 📧 Automated email delivery and follow-up tracking.
+- 📱 WhatsApp Business API integration.
+- 📥 Lead import from CSV and Google Sheets.
+- 👥 Role-based access for sales teams and administrators.
+- 📊 Advanced sales analytics and reporting.
+- 🧠 Machine-learning-based lead scoring using historical won/lost data.
+- ☁️ Cloud deployment and scalable infrastructure.
+
+## 🔐 Security and Privacy
+
+LeadWise uses JWT-based authentication and bcrypt password hashing. API keys and database credentials should be maintained in environment variables and excluded from public repositories. Users should avoid storing unnecessary sensitive customer information.
+
+---
+
+\<p align="center">   \<strong>⭐ If you find LeadWise useful, consider giving this repository a star!\</strong> \</p>
+
+\<p align="center">   Built with ❤️ using the MERN Stack and AI. \</p>
